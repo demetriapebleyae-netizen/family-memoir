@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>院灯 · 虚构示例</title>
+<style>body{margin:4vw auto;width:min(94%,1250px);background:#171611;color:#f7eedc;font:17px/1.6 system-ui}
+h1{font:600 2em serif}main{display:grid;grid-template-columns:3fr 1fr;gap:1em}video{width:100%;background:black}
+nav{max-height:62vh;overflow:auto}button{display:block;text-align:left;border:0;background:none;padding:1em;color:#ebd1a3;width:100%;font:inherit;cursor:pointer}
+button:hover,button.on{background:#483825}@media(max-width:820px){main{display:block}}</style>
+<h1>院灯 · 虚构示例</h1><main><video aria-label="审阅视频" playsinline controls preload="metadata" src="%E9%99%A2%E7%81%AF_v1.mp4"></video><nav aria-label="章节跳转"><button data-t="0.0">00:00:00　清晨</button><button data-t="3.0">00:00:03　黄昏</button><button data-t="6.0">00:00:06　回家</button></nav></main>
+<p role="status" id="notice"></p>
+<script>const v=document.querySelector('video'),list=[...document.querySelectorAll('button')];
+const note=document.querySelector('#notice');
+function unavailable(){note.textContent='视频暂时无法播放。请确认同名 MP4 和本页放在一起，或使用本地播放器打开。'}
+v.onerror=unavailable;if(v.error)unavailable();
+for(const el of list)el.onclick=()=>{v.currentTime=Number(el.dataset.t);v.play().catch(unavailable)};
+v.ontimeupdate=()=>{const active=list.filter(x=>+x.dataset.t<=v.currentTime+.01).pop();for(const x of list)x.classList.toggle('on',x===active)};</script></html>

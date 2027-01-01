@@ -1,0 +1,4 @@
+interface:
+  display_name: "家庭回忆录导演"
+  short_description: "主动访谈与续访，核对家人口述和老照片，制作分镜、配音并逐版审片"
+  default_prompt: "用 $family-memoir 把家人口述和老照片做成家庭纪录片，先整理时间线和第一幕给我看。"
