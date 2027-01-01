@@ -7,6 +7,7 @@ from unittest.mock import patch
 skill = Path(__file__).resolve().parent / "family-memoir"
 sys.path.insert(0, str(skill / "scripts"))
 import project
+import review
 from cut import page, render
 from demo import demo
 from interview import brief
@@ -29,6 +30,28 @@ class Release(unittest.TestCase):
             groups = project.audit(film)["groups"]
         self.assertEqual(groups["较早版本待核"]["examples"], ["院灯_v1.mp4"])
         self.assertEqual(groups["保留或待核"]["examples"], ["院落_v1.mp4"])
+
+    def test_preserve_notes(self):
+        for name in ('接力记录.md', '人物与场景.md', '复盘.md', '访谈记录.json'):
+            note = self.root / project.DOC / name
+            self.assertTrue(note.is_file())
+            note.write_bytes(b'keep')
+            project.init(self.root)
+            self.assertEqual(note.read_bytes(), b'keep')
+
+    def test_screening_cues(self):
+        movie = self.root / 'demo.mp4'
+        movie.with_suffix('.srt').write_text('1\n00:00:00,000 --> 00:00:00,200\n回家了', encoding='utf8')
+        with patch.object(review, 'check', return_value={'seconds': 5}), patch.object(review.subprocess, 'Popen') as popen:
+            proc = popen.return_value.__enter__.return_value
+            proc.stderr = ['[Parsed_blackdetect_0] black_start:1 black_end:2',
+                           '[silencedetect] silence_start: 0', '[freezedetect] lavfi.freezedetect.freeze_start: 2']
+            proc.wait.return_value = 0
+            cues = review.screen(movie)['review_cues']
+            self.assertEqual([(x['start_s'], x['end_s']) for x in cues], [(0, .2), (0, 5), (1, 2), (2, 5)])
+            proc.wait.return_value = 1
+            with self.assertRaises(RuntimeError):
+                review.screen(movie)
 
     def test_same_name(self):
         existing = self.root / project.EDIT / "电影_v1.mp4"

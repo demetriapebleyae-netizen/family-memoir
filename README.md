@@ -64,3 +64,13 @@ python -B -X utf8 -m unittest discover -s . -p "test_*.py"
 ## 许可
 
 项目采用 [MIT License](LICENSE)。分发软件或其实质性部分时请保留版权及许可声明。家庭素材不随项目提供，使用者仍需单独确认所用素材的权限。
+
+## 续作与自动审片
+
+用[项目记录](family-memoir/references/continuity.md)保留决定、人物与场景依据和复盘经验。复杂审片可在允许时按需分工。已安装 FFmpeg 和 ffprobe 时，从仓库根目录试跑虚构样片：
+
+~~~sh
+python -X utf8 family-memoir/scripts/review.py "share/院灯_v1.mp4"
+~~~
+
+样片刻意静音。输出的秒数供回看，家人决定是否修改。详见[审片说明](family-memoir/references/review.md)。

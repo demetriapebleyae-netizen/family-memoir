@@ -31,3 +31,13 @@ Keep real footage, notes and source manifests outside the repository. Only use f
 ## License
 
 [MIT](LICENSE). Keep the copyright and permission notices with copies or substantial portions. This license does not grant rights to private family materials.
+
+## Continuity and screening
+
+Project notes track decisions, visual references and lessons. An independent reviewer can help with complex edits when authorized. With FFmpeg and ffprobe installed, run the read-only check on the intentionally silent demo:
+
+~~~sh
+python -X utf8 family-memoir/scripts/review.py "share/院灯_v1.mp4"
+~~~
+
+Review cues flag black frames, silence, still shots and fast sidecar subtitles. They never approve or change the film.
